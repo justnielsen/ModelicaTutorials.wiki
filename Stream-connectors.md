@@ -49,6 +49,4 @@ It contains two equations that might best be understood by looking at the two ex
 
 In both cases the _upstream enthalpy_ is available for `HeatedPipe` and is calculated as a _downstream enthalpy_ by some other component (or is the result of a _mixing _calculation). Let's name it `h_mix_a` og `h_mix_b`.
 
-![example](https://github.com/justnielsen/ModelicaTutorials/tree/master/Resources/Images/Modelica_Stream_connectors_documentation_1.jpg)
-
-[[/Resources/Images/Modelica_Stream_connectors_documentation_1.jpg]]
+![example](https://raw.github.com/justnielsen/ModelicaTutorials/master/Resources/Images/Modelica_Stream_connectors_documentation_1.jpg)
