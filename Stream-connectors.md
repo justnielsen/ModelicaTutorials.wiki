@@ -28,3 +28,23 @@ end HeatedPipe;
 ```
 
 The two connectors `a` and `b` each contain three variables of which one is a `flow` variable. That means that the model `HeatedPipe` must provide exactly `∑variables − ∑inputs − ∑flow variables` = 6 - 0 - 2 = 4 equations.
+
+The two obvious equations are the mass and the momentum balance:
+```modelica
+  //mass balance
+  a.m_flow + b.m_flow = 0;
+
+  //momentum balance
+  a.p = b.p;
+```
+The implementation of the energy balance is a bit harder to understand:
+```modelica
+  //energy balance
+  a.m_flow*actualStream(a.h_outflow) + b.m_flow*actualStream(b.h_outflow) + Q = 0;
+  a.h_outflow = b.h_outflow;
+```
+It contains two equations that might best be understood by looking at the two examples
+1. The mass flow is in the nominal direction (a→b)
+2. The mass flow is in the reverse direction (b→a)
+In both cases the 'upstream' enthalpy is available for `HeatedPipe` and is calculated as a 'downstream' enthalpy by some other component (or is the result of a mixing calculation). Let's name it `h_mix_a` og `h_mix_b`.
+
