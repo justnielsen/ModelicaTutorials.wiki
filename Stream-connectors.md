@@ -43,10 +43,21 @@ The implementation of the energy balance is a bit harder to understand:
   a.m_flow*actualStream(a.h_outflow) + b.m_flow*actualStream(b.h_outflow) + Q = 0;
   a.h_outflow = b.h_outflow;
 ```
-It contains two equations that might best be understood by looking at the two examples
+It contains two equations that might best be understood by looking at the two cases
 1. The mass flow is in the nominal direction (a→b)
 2. The mass flow is in the reverse direction (b→a)
 
 In both cases the _upstream enthalpy_ is available for `HeatedPipe` and is calculated as a _downstream enthalpy_ by some other component (or is the result of a _mixing _calculation). Let's name it `h_mix_a` og `h_mix_b`.
 
 ![example](https://raw.github.com/justnielsen/ModelicaTutorials/master/Resources/Images/Modelica_Stream_connectors_documentation_1.jpg)
+
+## Case 1
+The mass flow is in the nominal direction (a→b). In this case it means that
+```modelica
+actualStream(a.h_outflow) == inStream(a.h_outflow) == h_mix_a;
+actualStream(b.h_outflow) == b.h_outflow;
+```
+Since `a.m_flow`, `b.m_flow` and `h_mix_a` are known (as boundary values or calculated by adjacent components), `b.h_outflow` can explicitly be calculated from the energy balance as:
+```modelica
+b.h_outflow = (-Q - a.m_flow*h_mix_a)/b.m_flow;
+```
