@@ -82,11 +82,19 @@ With the stream variables (variables with the `stream` prefix) comes two functio
 
 They return the following values:
 
-`**inStream(...)**`
+**inStream(...)**
+
 `inStream(port.h_outflow)` returns the upstream mixing enthalpy when `port.m_flow` > 0.
 When `port.m_flow` <= 0 another equation must be provided outside the scope of the `inStream()` function, I.e.
 ```modelica
 inStream(port.h_outflow) = if port.m_flow > 0 
   then h_mix; 
   else //undefined;
+```
+
+**actualStream(...)**
+```modelica
+actualStream(port.h_outflow) = if port.m_flow > 0 
+  then inStream(port.h_outflow) 
+  else port.h_outflow;
 ```
