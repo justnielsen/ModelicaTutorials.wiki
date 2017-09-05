@@ -51,7 +51,8 @@ In both cases the _upstream enthalpy_ is available for `HeatedPipe` and is calcu
 
 ![example](https://raw.github.com/justnielsen/ModelicaTutorials/master/Resources/Images/Modelica_Stream_connectors_documentation_1.jpg)
 
-## Case 1
+**Case 1**
+
 The mass flow is in the nominal direction (a→b). In this case it means that
 ```modelica
 actualStream(a.h_outflow) == inStream(a.h_outflow) == h_mix_a;
@@ -63,7 +64,8 @@ b.h_outflow = (-Q - a.m_flow*h_mix_a)/b.m_flow;
 ```
 and `a.h_outflow` which is just a dummy value since the flow does not leave through port `a` is assigned (arbitrarily) with `b.h_outflow`.
 
-## Case 2
+**Case 2**
+
 The mass flow is in the reverse direction (b→a). In this case it means that
 ```modelica
 actualStream(a.h_outflow) == a.h_outflow;
