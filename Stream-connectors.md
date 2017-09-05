@@ -51,4 +51,4 @@ In both cases the _upstream enthalpy_ is available for `HeatedPipe` and is calcu
 
 ![example](https://github.com/justnielsen/ModelicaTutorials/tree/master/Resources/Images/Modelica_Stream_connectors_documentation_1.jpg)
 
-[[/Resources/Images/Modelica_Stream_connectors_documentation_1.jpg|ALT TEXT]]
+[[/Resources/Images/Modelica_Stream_connectors_documentation_1.jpg]]
