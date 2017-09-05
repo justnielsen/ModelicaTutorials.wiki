@@ -46,5 +46,6 @@ The implementation of the energy balance is a bit harder to understand:
 It contains two equations that might best be understood by looking at the two examples
 1. The mass flow is in the nominal direction (a→b)
 2. The mass flow is in the reverse direction (b→a)
-In both cases the 'upstream' enthalpy is available for `HeatedPipe` and is calculated as a 'downstream' enthalpy by some other component (or is the result of a mixing calculation). Let's name it `h_mix_a` og `h_mix_b`.
+
+In both cases the _upstream enthalpy_ is available for `HeatedPipe` and is calculated as a _downstream enthalpy_ by some other component (or is the result of a _mixing _calculation). Let's name it `h_mix_a` og `h_mix_b`.
 
