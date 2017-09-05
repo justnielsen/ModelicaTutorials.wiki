@@ -7,7 +7,7 @@ Consider a heated pipe with no pressure loss. A thermo-hydraulic model doesn't g
 connector FluidPort
   flow Modelica.SIunits.MassFlowRate m_flow;
   Modelica.SIunits.Pressure p;
-  stream Modelica.SIunits.SpecifikEnthalpy h_outflow;
+  stream Modelica.SIunits.SpecificEnthalpy h_outflow;
 end FluidPort
 
 model HeatedPipe "Static model of a heated pipe"
