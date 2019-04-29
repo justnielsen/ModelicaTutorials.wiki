@@ -13,7 +13,7 @@ end FluidPort
 model HeatedPipe "Static model of a heated pipe"
   Modelica.Fluid.Interfaces.FluidPort_a a;
   Modelica.Fluid.Interfaces.FluidPort_b b;
-  parameter Modelica.SIunits.HeatFlowRate Q = 10e3 "Supplied heat";
+  input Modelica.SIunits.HeatFlowRate Q = 10e3 "Supplied heat";
 equation
   //mass balance
   a.m_flow + b.m_flow = 0;
